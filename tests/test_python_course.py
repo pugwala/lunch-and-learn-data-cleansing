@@ -2,7 +2,7 @@
 
 Run them without Databricks, in the course's Jupyter image (the data is built on first use, about 5 seconds):
 
-    docker run --rm -u "$(id -u)" -v ~/homelake:/repo -w /repo -e PYTHONPATH=/repo -e LNL_DATA_DIR=/tmp/lnl_data \
+    docker run --rm -u "$(id -u)" -v "$PWD":/repo -w /repo -e PYTHONPATH=/repo -e LNL_DATA_DIR=/tmp/lnl_data \
         --entrypoint pytest lnl-jupyter:local -q -p no:cacheprovider tests/test_python_course.py
 
 Covered here:

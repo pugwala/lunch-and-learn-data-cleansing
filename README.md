@@ -16,7 +16,9 @@ Seven 45-minute hands-on sessions that take report writers from "I loaded a CSV"
 | 6 | Text I: Finding "Good" | Keyword → case → whole word → lemma → vocabulary → negation → domain exclusions, each scored against an answer key |
 | 7 | Text II: Meaning Over Words | Embeddings, semantic search, zero-shot and few-shot classification, topic modeling, AI governance |
 
-### Between course 1 and course 2: the Python mini-course
+### After the sessions: the Python mini-course
+
+**Optional.** In the mini-course, *course 1* means the seven sessions above. *Course 2* is a separate lakehouse course in [its own repo](https://github.com/pugwala/lakehouse); nobody needs it to finish this one.
 
 For students new to Python. Course 1 shows what clean data is worth; [`python/`](python/README.md) shows how the code that cleaned it works, starting from results students already saw. Part 0, *Open the Box*, opens session 2's one line into its six steps and runs them by hand. Part 1, *Strings*, has students write their first function, which answers the Trust Test's Q3 the way session 2 does. Part 2, *Lists, Dictionaries and Loops*, has them write the job of `apply_null_tokens` and read `display_name`'s rules. Part 3, *pandas*, has them write course 1's `strip_and_null` and answer Q1 with it. Part 4, *Patterns*, has them prove the 8-digit IDs and find the date formats with regular expressions. Part 5, *Your Own Session 2*, chains their functions into a pipeline that gives course 1's answers, then reads the same steps in course 2's SQL.
 
@@ -59,7 +61,7 @@ After the sessions, [`enterprise/`](enterprise/README.md) runs the same cleansin
 notebooks/          the seven sessions (ship without outputs; exercises use ___ blanks)
                     clearing-out-the-old.ipynb: one cell, run once after re-cloning, that clears an older copy's
                     cached data and session 5 table and checks the workspace is ready for session 2
-python/             the Python mini-course, between course 1 and course 2 (see python/README.md)
+python/             the Python mini-course, optional, after the seven sessions (see python/README.md)
 lnl/                course helper package; each session's cleansing lives here once taught
   config.py         the settings above
   env.py            environment detection, dependency checks, dataset generation

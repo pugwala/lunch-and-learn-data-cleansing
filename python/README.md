@@ -7,6 +7,9 @@ worth; this shows how the code that cleaned it works. Each part starts from a re
 then teaches only the Python needed to rebuild it. Exercises are checked against course 1's own functions on the
 course data, so if course 1's code changes, the checks change with it.
 
+**Course 1** is this repo's seven sessions (`notebooks/01` to `07`). **Course 2** is a separate lakehouse course,
+[pugwala/lakehouse](https://github.com/pugwala/lakehouse); part 5 quotes a few lines of its SQL, and nothing here needs it.
+
 > ⚠️ **Mock data only.** Everything in this course is fictional.
 
 | Part | Notebook | Starts from (the value) | Python taught (the how) |
