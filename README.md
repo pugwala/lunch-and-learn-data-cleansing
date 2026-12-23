@@ -75,7 +75,9 @@ lnl/                course helper package; each session's cleansing lives here o
   trust.py          the Trust Test questions      check.py        exercise checkers
   inside.py         Python mini-course part 0: show a function's code, its steps, what each step changed
 generator/          gen_hero_offenders.py builds the dataset and the conduct-notes answer key
-tests/              test_python_course.py: the mini-course's helpers, checks and notebook
+tests/              test_sessions.py: all seven sessions run as delivered and with their answers filled in, and the
+                    Trust Test's numbers; test_python_course.py: the mini-course's helpers, checks and notebooks.
+                    GitHub runs both on every push (.github/workflows/course-ci.yml)
 wheels/             spaCy's small English model, so session 6 works without github.com access
 docs/               student-handout.pdf, the 10-page student handout, ready to print
 extras/             supply_orders_type_conversion.ipynb + mock_supply_orders.csv: a standalone type-conversion walkthrough (keep the two files together)
@@ -87,7 +89,7 @@ enterprise/         the enterprise track: notebooks 00-05, pipeline/ (the Lakefl
 
 27 columns, 100,000 rows, seed 2026. Highlights: `offender_number`, the record ID (written as 8 digits with leading zeros and never repeated; from session 2 on it is checked, stored as a whole number, BIGINT, and used as the index), and `sid_number`, written and stored the same way; names in random casing; dates in nine formats with two-digit years and a few impossible birth dates (Wonder Woman, 1213); `intake_time` in seven formats; `disciplinary_points` as `3`, `03`, `3.0`, `3 pts`, `three`; `restitution_owed` with `$`, `USD`, `(12.00)` credits, and `-` for zero; `escape_risk` with a dozen spellings of yes and no; **`protective_custody`** as single-character Y/N from a legacy system mixed with T/F from a newer one; **`dampener_required`** as single-character T/F; and `conduct_notes`, free-text officer notes whose true sentiment is in a separate answer key used only for scoring.
 
-Seven data domains carry realistic damage, the same seven the agency's data-quality (IDMC) work defines:
+Seven data domains carry realistic damage, the kind a data-quality program usually takes on first:
 
 | Domain | Column(s) | What's wrong with it | Standardized in session 2 as |
 |---|---|---|---|

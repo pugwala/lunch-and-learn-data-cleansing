@@ -1,0 +1,36 @@
+# The course's own checks, on every push and pull request, or by hand from the Actions tab: every session and
+# mini-course notebook run in a real kernel, as delivered and with its answers filled in, and the Trust Test's numbers
+# (tests/). About 10 minutes. Nothing here needs a secret or Databricks.
+name: course-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # also runnable by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned packages
+        run: pip install --quiet -r tests/requirements.txt
+      - name: Java for session 5 (Spark needs 17 or later; the runner has it)
+        run: java -version
+      - name: Sessions, mini-course and Trust Test
+        run: python -m pytest -q --durations=5 tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          LNL_DATA_DIR: ${{ runner.temp }}/lnl_data
+      - name: The handoff to course 2, with its 19 numbers
+        if: hashFiles('lnl/publish.py') != ''   # only the repo course 2 is built on has it
+        run: python -m lnl.publish --out "$RUNNER_TEMP/handoff"
+        env:
+          LNL_DATA_DIR: ${{ runner.temp }}/lnl_data

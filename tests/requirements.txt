@@ -1,0 +1,14 @@
+# What the tests run on, pinned, so a failure means the course changed and not a package. Databricks has its own
+# versions; requirements.txt at the root says the oldest that work. No sentence-transformers: session 7 falls back to
+# LSA without it, which is the path tested here.
+pandas==2.3.3
+pyarrow==27.0.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+spacy==3.8.21
+pyspark==4.3.0
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0
+pytest==9.2.0
+duckdb==1.5.6
